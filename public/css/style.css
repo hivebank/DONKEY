@@ -1,0 +1,489 @@
+/* Arcade-style Donkey Kong CSS */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Screen Management */
+.screen {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+}
+
+.screen.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Upload Screen */
+.upload-container {
+  max-width: 900px;
+  width: 90%;
+  text-align: center;
+  padding: 20px;
+}
+
+.arcade-title {
+  font-size: 3em;
+  color: #ff0000;
+  text-shadow: 4px 4px #000, -2px -2px #ffff00;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.subtitle {
+  font-size: 0.9em;
+  color: #00ff00;
+  margin-bottom: 40px;
+}
+
+.upload-section {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.upload-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 4px solid #00ff00;
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 200px;
+  flex: 1;
+  max-width: 250px;
+}
+
+.upload-card h2 {
+  color: #ffff00;
+  font-size: 1.2em;
+  margin-bottom: 15px;
+}
+
+.preview-box {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  border: 3px dashed #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-box .placeholder {
+  font-size: 0.6em;
+  text-align: center;
+  padding: 10px;
+  color: #888;
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-btn {
+  display: inline-block;
+  background: #ff6600;
+  color: #fff;
+  padding: 12px 24px;
+  border: 3px solid #fff;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7em;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover {
+  background: #ffff00;
+  color: #000;
+  transform: scale(1.1);
+}
+
+.start-btn, .skip-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2em;
+  padding: 20px 40px;
+  margin: 10px;
+  border: 4px solid #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.start-btn {
+  background: #00ff00;
+  color: #000;
+}
+
+.start-btn:hover {
+  background: #ffff00;
+  transform: scale(1.1);
+}
+
+.skip-btn {
+  background: #666;
+  color: #fff;
+  font-size: 0.8em;
+  padding: 15px 30px;
+}
+
+.skip-btn:hover {
+  background: #888;
+}
+
+/* Splash Screen */
+.splash-content {
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.title-large {
+  font-size: 4em;
+  color: #ff0000;
+  text-shadow: 6px 6px #000, -3px -3px #ffff00;
+  margin-bottom: 40px;
+  animation: rainbow 3s infinite;
+}
+
+@keyframes rainbow {
+  0% { color: #ff0000; }
+  33% { color: #00ff00; }
+  66% { color: #0000ff; }
+  100% { color: #ff0000; }
+}
+
+.splash-animation {
+  height: 200px;
+  margin: 40px 0;
+  position: relative;
+}
+
+.story-text {
+  font-size: 1em;
+  color: #00ffff;
+  line-height: 1.8;
+  margin: 30px 0;
+}
+
+.high-scores-display {
+  background: #0a0a1e;
+  border: 3px solid #00ff00;
+  padding: 20px;
+  margin: 30px 0;
+}
+
+.high-scores-display h3 {
+  color: #ffff00;
+  margin-bottom: 15px;
+}
+
+#high-scores-list {
+  font-size: 0.8em;
+  line-height: 2;
+}
+
+.press-start {
+  font-size: 1.2em;
+  color: #fff;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Game Screen */
+#game-ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #000;
+  border-bottom: 4px solid #ff0000;
+  padding: 15px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 100;
+  font-size: 0.9em;
+}
+
+#game-ui > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#game-ui .label {
+  color: #00ff00;
+  font-size: 0.7em;
+  margin-bottom: 5px;
+}
+
+#score, #level, #bonus {
+  color: #ffff00;
+  font-size: 1.2em;
+}
+
+#lives {
+  color: #ff0000;
+  font-size: 1.5em;
+}
+
+#canvas-container {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile Controls */
+.mobile-only {
+  display: none;
+}
+
+#mobile-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 200;
+}
+
+.dpad {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 5px;
+  width: 150px;
+}
+
+.dpad-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+}
+
+.dpad-center {
+  background: transparent;
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 1.5em;
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.control-btn:active {
+  background: rgba(255, 255, 0, 0.5);
+  transform: scale(0.95);
+}
+
+.action-buttons {
+  display: flex;
+  align-items: flex-end;
+}
+
+.control-btn.jump {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 0, 0, 0.5);
+  font-size: 1em;
+}
+
+.control-btn.jump:active {
+  background: rgba(255, 255, 0, 0.7);
+}
+
+/* Game Over Screen */
+.gameover-content {
+  text-align: center;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.gameover-title {
+  font-size: 3em;
+  color: #ff0000;
+  margin-bottom: 40px;
+}
+
+.final-score {
+  margin: 40px 0;
+}
+
+.final-score p {
+  color: #00ff00;
+  margin: 10px 0;
+}
+
+.score-large {
+  font-size: 2em;
+  color: #ffff00 !important;
+}
+
+.new-highscore {
+  background: #1a1a2e;
+  border: 4px solid #ffff00;
+  padding: 30px;
+  margin: 30px 0;
+}
+
+.new-highscore.hidden {
+  display: none;
+}
+
+.celebration {
+  font-size: 1.5em;
+  color: #ffff00;
+  margin-bottom: 20px;
+  animation: pulse 1s infinite;
+}
+
+#player-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2em;
+  padding: 15px;
+  background: #000;
+  border: 3px solid #00ff00;
+  color: #fff;
+  text-align: center;
+  margin: 20px 0;
+  width: 100%;
+  max-width: 300px;
+}
+
+.submit-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1em;
+  padding: 15px 30px;
+  background: #00ff00;
+  color: #000;
+  border: 3px solid #fff;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #ffff00;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .arcade-title {
+    font-size: 2em;
+  }
+
+  .title-large {
+    font-size: 2.5em;
+  }
+
+  .upload-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .upload-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  #game-ui {
+    font-size: 0.6em;
+    padding: 10px;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .story-text {
+    font-size: 0.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  .arcade-title {
+    font-size: 1.5em;
+  }
+
+  .title-large {
+    font-size: 1.8em;
+  }
+
+  .start-btn {
+    font-size: 1em;
+    padding: 15px 30px;
+  }
+
+  #game-ui {
+    font-size: 0.5em;
+  }
+
+  .control-btn {
+    padding: 10px;
+    font-size: 1.2em;
+  }
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading {
+  border: 5px solid #333;
+  border-top: 5px solid #ff0000;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}

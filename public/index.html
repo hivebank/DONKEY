@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>DONKEY KONG</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Face Upload Screen -->
+  <div id="upload-screen" class="screen active">
+    <div class="upload-container">
+      <h1 class="arcade-title">DONKEY KONG</h1>
+      <p class="subtitle">Customize Your Characters!</p>
+
+      <div class="upload-section">
+        <div class="upload-card">
+          <h2>MARIO</h2>
+          <div class="preview-box" id="mario-preview">
+            <span class="placeholder">Upload Hero Face</span>
+          </div>
+          <input type="file" id="mario-upload" accept="image/*" class="file-input">
+          <label for="mario-upload" class="upload-btn">CHOOSE FACE</label>
+        </div>
+
+        <div class="upload-card">
+          <h2>PAULINE</h2>
+          <div class="preview-box" id="pauline-preview">
+            <span class="placeholder">Upload Princess Face</span>
+          </div>
+          <input type="file" id="pauline-upload" accept="image/*" class="file-input">
+          <label for="pauline-upload" class="upload-btn">CHOOSE FACE</label>
+        </div>
+
+        <div class="upload-card">
+          <h2>DONKEY KONG</h2>
+          <div class="preview-box" id="kong-preview">
+            <span class="placeholder">Upload Kong Face</span>
+          </div>
+          <input type="file" id="kong-upload" accept="image/*" class="file-input">
+          <label for="kong-upload" class="upload-btn">CHOOSE FACE</label>
+        </div>
+      </div>
+
+      <button id="start-game-btn" class="start-btn">START GAME</button>
+      <button id="skip-upload-btn" class="skip-btn">SKIP & USE DEFAULTS</button>
+    </div>
+  </div>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="screen">
+    <div class="splash-content">
+      <h1 class="title-large">DONKEY KONG</h1>
+      <div class="splash-animation">
+        <div class="dk-sprite"></div>
+        <div class="mario-sprite"></div>
+        <div class="pauline-sprite"></div>
+      </div>
+      <p class="story-text">
+        HOW HIGH CAN YOU GET?<br>
+        SAVE THE LADY FROM THE APE!
+      </p>
+      <div class="high-scores-display">
+        <h3>HIGH SCORES</h3>
+        <div id="high-scores-list"></div>
+      </div>
+      <p class="press-start">PRESS SPACE TO START</p>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <div id="game-ui">
+      <div class="score-panel">
+        <span class="label">SCORE</span>
+        <span id="score">000000</span>
+      </div>
+      <div class="lives-panel">
+        <span class="label">LIVES</span>
+        <span id="lives">♥♥♥</span>
+      </div>
+      <div class="level-panel">
+        <span class="label">LEVEL</span>
+        <span id="level">1</span>
+      </div>
+      <div class="bonus-panel">
+        <span class="label">BONUS</span>
+        <span id="bonus">5000</span>
+      </div>
+    </div>
+
+    <!-- Canvas container -->
+    <div id="canvas-container"></div>
+
+    <!-- Mobile controls -->
+    <div id="mobile-controls" class="mobile-only">
+      <div class="dpad">
+        <button class="control-btn up" data-key="up">▲</button>
+        <div class="dpad-row">
+          <button class="control-btn left" data-key="left">◀</button>
+          <div class="dpad-center"></div>
+          <button class="control-btn right" data-key="right">▶</button>
+        </div>
+        <button class="control-btn down" data-key="down">▼</button>
+      </div>
+      <div class="action-buttons">
+        <button class="control-btn jump" data-key="jump">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-content">
+      <h1 class="gameover-title">GAME OVER</h1>
+      <div class="final-score">
+        <p>YOUR SCORE</p>
+        <p id="final-score" class="score-large">000000</p>
+      </div>
+      <div id="new-highscore" class="new-highscore hidden">
+        <p class="celebration">★ NEW HIGH SCORE! ★</p>
+        <input type="text" id="player-name" maxlength="10" placeholder="ENTER NAME">
+        <button id="submit-score" class="submit-btn">SUBMIT</button>
+      </div>
+      <button id="play-again-btn" class="start-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/faceUpload.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/highscores.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/pauline.js"></script>
+  <script src="js/kong.js"></script>
+  <script src="js/barrel.js"></script>
+  <script src="js/fireball.js"></script>
+  <script src="js/hammer.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
